@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AQUA.ARM: аквариумы под ключ в Алматы</title>
+<meta name="claude:search" content="Тёмный сайт магазина аквариумов AQUA.ARM в Алматы в виде погружения под воду: глубиномер в сантиметрах, тихая стая рыбок на фоне и подробный живой аквариум-конфигуратор, где выбирают литраж, грунт, фон, декор и рыбок, кормят их нажатием на стекло и отправляют заказ в WhatsApp. Есть лента фото в стиле Instagram. Лендинг зоомагазина или аквастудии.">
+<meta name="description" content="Готовые аквариумы 12, 19 и 36 литров с фильтром, светом, грунтом и декором. Рыбки в подарок. Алматы, ул. Жансугурова, 633.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="life" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="mark" href="#surface" aria-label="AQUA.ARM, наверх">
+    <img class="badge" src="assets/logo.png" alt="" width="46" height="46">
+    <span>AQUA.ARM<small>аквариумистика, Алматы</small></span>
+  </a>
+  <span class="open" id="openState">Ежедневно 10:00–19:00</span>
+  <a class="wa" href="https://wa.me/77781866604" target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<nav class="gauge" aria-label="Глубина страницы">
+  <div class="gauge-now"><b id="depthNum">0</b><span>см</span></div>
+  <div class="gauge-rail"><i id="gaugeFill"></i></div>
+  <ol>
+    <li><a href="#surface" data-d="0">Поверхность</a></li>
+    <li><a href="#feed" data-d="6">Instagram</a></li>
+    <li><a href="#kit" data-d="12">Комплект</a></li>
+    <li><a href="#build" data-d="19">Сборка</a></li>
+    <li><a href="#more" data-d="30">Рептилии и декор</a></li>
+    <li><a href="#facts" data-d="35">Доставка</a></li>
+    <li><a href="#bottom" data-d="40">Дно</a></li>
+  </ol>
+</nav>
+
+<main>
+<div class="caust" aria-hidden="true"></div>
+<section class="surface" id="surface">
+  <div class="surface-photo" aria-hidden="true"><video id="heroVideo" muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg"><source src="assets/video/hero.mp4" type="video/mp4"></video></div>
+  <div class="rays" aria-hidden="true"></div>
+  <div class="surface-in">
+    <h1 class="water">Домой с готовым аквариумом</h1>
+    <p class="lead">Заводской аквариум, фильтр, свет, грунт, декор и корм в одном комплекте. Рыбок дарим.</p>
+    <div class="cta">
+      <a class="btn btn-lamp" href="#build">Собрать свой аквариум</a>
+      <a class="btn btn-glass" href="#bottom">Как добраться</a>
+    </div>
+    <dl class="proof">
+      <div><dt>5,0</dt><dd>в 2ГИС по 44 оценкам</dd></div>
+      <div><dt>от 18 000 ₸</dt><dd>за комплект с рыбками</dd></div>
+      <div><dt>10:00–19:00</dt><dd>без выходных</dd></div>
+    </dl>
+  </div>
+  <p class="dive">Листайте вниз, это погружение</p>
+</section>
+
+<section class="feed" id="feed">
+  <div class="feed-head">
+    <img class="badge badge-lg" src="assets/logo.png" alt="Логотип AQUA.ARM" width="112" height="112">
+    <div>
+      <h2>@aqua.arm</h2>
+      <p>5 145 подписчиков смотрят новые аквариумы, декор и рыбок в Instagram.</p>
+    </div>
+    <a class="btn btn-glass" href="https://www.instagram.com/aqua.arm/" target="_blank" rel="noopener">Открыть Instagram</a>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Фотографии, листаются вбок">
+    <figure><img src="assets/photo/insta1.jpg" alt="Полки магазина с декором для аквариумов" loading="lazy"><figcaption>Декор на полках</figcaption></figure>
+    <figure><img src="assets/photo/insta3.jpg" alt="Пакет с рыбками в руке" loading="lazy"><figcaption>Рыбки в подарок</figcaption></figure>
+    <figure><img src="assets/photo/insta4.jpg" alt="Петушок у стекла аквариума" loading="lazy"><figcaption>Петушок</figcaption></figure>
+    <figure><img src="assets/photo/insta5.jpg" alt="Новые аквариумы разных размеров" loading="lazy"><figcaption>Новые аквариумы</figcaption></figure>
+  </div>
+  <div class="strip-ctl">
+    <button type="button" id="stripPrev" aria-label="Предыдущие фото">Назад</button>
+    <button type="button" id="stripNext" aria-label="Следующие фото">Дальше</button>
+    <span class="sample">Снимки-примеры. В рабочей версии здесь будут ваши фото из Instagram.</span>
+  </div>
+</section>
+
+<section class="kit" id="kit">
+  <div class="kit-text">
+    <h2>В одной коробке всё, чтобы запустить аквариум в тот же вечер</h2>
+    <ul class="kit-list">
+      <li>аквариум</li><li>фильтр</li><li>освещение</li><li>грунт</li><li>декор</li><li>корм</li><li>сачок</li><li>шланг для подмены воды</li><li class="gift">рыбки в подарок</li>
+    </ul>
+    <p class="kit-note">Ничего не нужно докупать и подбирать по форумам. Соберём при вас и объясним, как ухаживать.</p>
+  </div>
+  <figure class="kit-photo"><img src="assets/photo/insta2.jpg" alt="Небольшой аквариум с подсветкой на комоде" loading="lazy"><figcaption>Комплект 36 л у покупателя дома</figcaption></figure>
+</section>
+
+<section class="build" id="build">
+  <div class="build-head">
+    <h2>Соберите свой</h2>
+    <p>Выберите литраж, грунт, фон, декор и рыбок. Аквариум меняется сразу, а готовый набор уходит нам в WhatsApp одним сообщением.</p>
+  </div>
+  <div class="build-grid">
+    <div class="col-l">
+      <div class="tank-wrap">
+        <div class="tank" id="tank" data-size="36" data-light="on">
+          <div class="t3d" id="t3d" role="img" aria-label="Объёмный аквариум с выбранным грунтом, фоном, декором и рыбками. Его можно вращать">
+            <div class="box" id="box">
+              <div class="f f-back" id="fBack"></div>
+              <div class="f f-left"></div>
+              <div class="f f-right"></div>
+              <div class="f f-floor gtex" id="fFloor"><div class="caus"></div><div id="shadows"></div></div>
+              <div class="f f-gl gtex"></div>
+              <div class="f f-gr gtex"></div>
+              <div class="gear"></div>
+              <div class="lay" id="layDecor"></div>
+              <canvas class="lay cv" id="cvA" width="1000" height="625" style="--z:-120px"></canvas>
+              <canvas class="lay cv" id="cvB" width="1000" height="625" style="--z:-10px"></canvas>
+              <canvas class="lay cv" id="cvC" width="1000" height="625" style="--z:110px"></canvas>
+              <div class="f f-gravel gtex" id="fGravel"></div>
+              <div class="f f-water"></div>
+              <div class="f f-lid"></div>
+              <div class="f f-tint"></div>
+              <div class="f f-front" id="fFront"></div>
+            </div>
+          </div>
+        </div>
+        <p class="tank-cap"><span id="tankCap"></span><span class="feed-hint">Потяните, чтобы повернуть. Нажмите на стекло, чтобы покормить рыбок</span></p>
+      </div>
+      <div class="fishset">
+        <div class="fish-top">
+          <h3>Каких рыбок хотите</h3>
+          <div class="fish-actions">
+            <button type="button" id="fishReset">Вернуть набор</button>
+            <button type="button" id="fishClear">Убрать всех</button>
+          </div>
+        </div>
+        <div class="fishes" id="fishes"></div>
+        <div class="load">
+          <div class="load-row"><span>Заселённость</span><b id="loadPct">0%</b></div>
+          <div class="load-bar"><i id="loadBar"></i></div>
+          <p id="loadNote"></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-r">
+      <form class="panel" id="panel" onsubmit="return false">
+        <fieldset>
+          <legend>Литраж</legend>
+          <div class="sizes" id="sizes"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Грунт</legend>
+          <div class="opts" id="gravel"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Задний фон</legend>
+          <div class="opts" id="back"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Декор</legend>
+          <div class="opts" id="decor"></div>
+        </fieldset>
+        <label class="switch"><input type="checkbox" id="light" checked><span class="sw"></span><span>Подсветка включена</span></label>
+      </form>
+      <div class="summary">
+        <dl class="care" id="care"></dl>
+        <div class="total">
+          <div><span id="totName">Комплект 36 л</span><b id="totPrice">45 000–52 000 ₸</b><small id="totGift">15 рыбок в подарок</small></div>
+          <a class="btn btn-lamp" id="send" href="#" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+        </div>
+        <p class="fine">Цены взяты из публикаций магазина. Точную цену, наличие декора и рыбок подтвердим в переписке.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="more" id="more">
+  <article class="more-a">
+    <div class="more-photo more-photo-terra" role="img" aria-label="Террариум с черепахой под лампой"></div>
+    <div>
+      <h2>Террариумы для черепах и других рептилий</h2>
+      <p>Заводские террариумы с лампами, островком и фильтром. Подберём комплект под вид и возраст питомца.</p>
+      <a class="link" href="https://wa.me/77781866604?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%82%D0%B5%D1%80%D1%80%D0%B0%D1%80%D0%B8%D1%83%D0%BC" target="_blank" rel="noopener">Спросить про террариум</a>
+    </div>
+  </article>
+  <article class="more-b">
+    <div>
+      <h2>Декор, от коряг до домика-ананаса</h2>
+      <p>Кораллы, гроты, деревья-бонсай, фигурки, фильтры и корма лежат на полках в магазине. Не знаете, что взять? Соберём набор под ваш бюджет и размер аквариума.</p>
+      <a class="link" href="https://wa.me/77781866604?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80" target="_blank" rel="noopener">Подобрать набор декора</a>
+    </div>
+    <div class="more-photo more-photo-decor" role="img" aria-label="Коряга и камни в аквариуме"></div>
+  </article>
+</section>
+
+<section class="facts" id="facts">
+  <h2>Как аквариум попадёт к вам</h2>
+  <dl>
+    <div><dt>По Алматы</dt><dd>Отправим через Яндекс или InDriver в день покупки.</dd></div>
+    <div><dt>В другие города</dt><dd>Через InDriver, только аквариумы без рыб.</dd></div>
+    <div><dt>Самовывоз</dt><dd>Из магазина на Жансугурова, 633. Соберём комплект при вас.</dd></div>
+    <div><dt>После 19:00</dt><dd>Позвоните, и аквариум можно будет купить вечером.</dd></div>
+  </dl>
+</section>
+
+<section class="bottom" id="bottom">
+  <div class="bottom-in">
+    <h2>Приходите выбрать вживую</h2>
+    <address>
+      <p class="addr">ул. Ильяса Жансугурова, 633<br>Турксибский район, Алматы</p>
+      <p class="hours"><span id="openState2">Ежедневно 10:00–19:00</span></p>
+      <p class="tels"><a href="tel:+77781866604">8 778 186 6604</a><a href="tel:+77082469703">8 708 246 9703</a></p>
+    </address>
+    <div class="cta">
+      <a class="btn btn-lamp" href="https://wa.me/77781866604" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      <a class="btn btn-glass" href="https://2gis.kz/almaty/firm/70000001109867356" target="_blank" rel="noopener">Маршрут в 2ГИС</a>
+      <a class="btn btn-glass" href="https://www.instagram.com/aqua.arm/" target="_blank" rel="noopener">Instagram @aqua.arm</a>
+    </div>
+  </div>
+  <div class="bed" aria-hidden="true"></div>
+  <footer>
+    <span>AQUA.ARM, Алматы</span>
+    <span>Демо-версия сайта, не официальный сайт магазина. Дизайн и разработка: Егор Худоногов. Удалим по первой просьбе.</span>
+  </footer>
+</section>
+</main>
+
+<dialog class="fishcard" id="fishCard" aria-labelledby="fcName">
+  <img id="fcImg" src="" alt="" width="720" height="576">
+  <div class="fc-body">
+    <h3 id="fcName"></h3>
+    <p id="fcText"></p>
+    <dl id="fcFacts"></dl>
+    <div class="fc-act">
+      <button type="button" class="btn btn-lamp" id="fcAdd">Добавить в аквариум</button>
+      <button type="button" class="btn btn-glass" id="fcClose">Закрыть</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="script.js" defer></script>
+</body>
+</html>
